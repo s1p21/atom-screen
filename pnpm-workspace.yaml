@@ -4,6 +4,9 @@ packages:
   - internal/*
 
 # pnpm 10+ 默认拦截依赖的构建脚本，这里显式放行已知安全的本地构建
+allowBuilds:
+  esbuild: true
+
 minimumReleaseAgeExclude:
   - '@typescript-eslint/eslint-plugin@8.79.0'
   - '@typescript-eslint/parser@8.79.0'
@@ -21,6 +24,3 @@ minimumReleaseAgeExclude:
   - '@storybook/react-vite@11.1.2'
   - '@storybook/react@11.1.2'
   - storybook@11.1.2
-
-onlyBuiltDependencies:
-  - esbuild
