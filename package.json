@@ -1,0 +1,29 @@
+{
+  "name": "atom-screen",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Atomic Station · React data visualization infrastructure for big-screen dashboards",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @atom-screen/playground dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "pnpm -r build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3"
+  }
+}

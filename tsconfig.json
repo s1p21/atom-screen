@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // 仓库级 solution 配置：仅用于编辑器导航，实际编译按各 package 的 tsconfig 执行
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/charts" },
+    { "path": "packages/decorations" },
+    { "path": "packages/themes" },
+    { "path": "apps/playground" }
+  ]
+}

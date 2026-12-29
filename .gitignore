@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+
+# misc
+.DS_Store
+*.local
+*.log
+logs/
+
+# tooling cache
+.eslintcache
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor
+.idea/
+.vscode/

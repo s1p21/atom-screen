@@ -1,0 +1,34 @@
+/*
+ * AtomScreen 基础变量兜底（dark 预设）。
+ * 在 :root 提供默认值，保证组件脱离 <Screen> 独立使用时仍有合理视觉；
+ * 使用 <Screen theme={...}> 时，主题变量会写入画布根节点并覆盖这里的值。
+ * 用法：import '@atom-screen/themes/styles/base.css';
+ */
+:root {
+  --as-color-primary: #00e5ff;
+  --as-color-secondary: #36cfc9;
+  --as-color-success: #52c41a;
+  --as-color-warning: #f5a623;
+  --as-color-danger: #ff4d4f;
+  --as-color-background: #06152f;
+  --as-color-panel: #0b2345;
+  --as-color-border: #1e4e7a;
+  --as-color-text: #ffffff;
+  --as-color-text-secondary: #8ba7c7;
+  --as-color-text-disabled: rgba(139, 167, 199, 0.4);
+  --as-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --as-font-size-base: 14px;
+  --as-font-size-lg: 20px;
+  --as-font-size-xl: 28px;
+  --as-spacing-xs: 4px;
+  --as-spacing-sm: 8px;
+  --as-spacing-md: 12px;
+  --as-spacing-lg: 16px;
+  --as-spacing-xl: 24px;
+  --as-effect-glow: 0 0 12px rgba(0, 229, 255, 0.5);
+  --as-effect-panel-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --as-chart-text: #ffffff;
+  --as-chart-text-secondary: #8ba7c7;
+  --as-chart-border: rgba(139, 167, 199, 0.25);
+  --as-chart-tooltip-background: rgba(6, 21, 47, 0.92);
+}

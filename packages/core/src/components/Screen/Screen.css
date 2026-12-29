@@ -1,0 +1,25 @@
+/* Screen 结构样式：视口裁剪 + 画布居中缩放（全局类名，单实例语义） */
+.atom-screen-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.atom-screen-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* 具体的 translate + scale 由组件按容器尺寸内联写入 */
+  transform-origin: center center;
+  font-family: var(
+    --as-font-family,
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Helvetica Neue',
+    Arial,
+    sans-serif
+  );
+  font-size: var(--as-font-size-base, 14px);
+  color: var(--as-color-text, #ffffff);
+}
