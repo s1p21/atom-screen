@@ -77,15 +77,29 @@
   overflow: visible;
 }
 
+/*
+ * 条形质感：两层背景
+ *  1) 顶部内高光 + 底部内阴影（厚度感）
+ *  2) 基底渐变 --bar-base（皮肤可覆写，支持多段色标与纹理叠加）
+ */
 .bar {
+  --bar-base: linear-gradient(
+    90deg,
+    var(--as-color-secondary, #36cfc9) 0%,
+    var(--as-color-primary, #00e5ff) 100%
+  );
   position: relative;
   height: 100%;
   border-radius: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--as-color-secondary, #36cfc9),
-    var(--as-color-primary, #00e5ff)
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.08) 38%,
+      rgba(0, 0, 0, 0.14) 100%
+    ),
+    var(--bar-base);
+  box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.25);
   transition: width 0.6s ease-out;
 }
 
@@ -101,7 +115,7 @@
  * 自定义皮肤 = 用 [data-skin='xxx'] 编写样式或传入 className。
  * ===================================================================== */
 
-/* ---------- neon / 霓虹竞速 ---------- */
+/* ---------- neon / 霓虹竞速：紫青三段渐变 + 边缘光 ---------- */
 
 .ranking[data-skin='neon'] .rankNo {
   border-color: rgba(0, 229, 255, 0.55);
@@ -120,11 +134,19 @@
 }
 
 .ranking[data-skin='neon'] .bar {
-  background: linear-gradient(90deg, var(--as-color-secondary, #7b61ff), var(--as-color-primary, #00e5ff));
-  box-shadow: 0 0 4px rgba(0, 229, 255, 0.45);
+  --bar-base: linear-gradient(
+    90deg,
+    rgba(123, 97, 255, 0.6) 0%,
+    #7b61ff 38%,
+    #00e5ff 78%,
+    #d8ffff 100%
+  );
+  box-shadow:
+    0 0 5px rgba(0, 229, 255, 0.4),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25);
 }
 
-/* ---------- mecha / 机甲战术 ---------- */
+/* ---------- mecha / 机甲战术：mono 切角 + 战术斜纹 ---------- */
 
 .ranking[data-skin='mecha'] {
   font-family: var(--as-font-family-numeric, 'Courier New', monospace);
@@ -151,32 +173,43 @@
 }
 
 .ranking[data-skin='mecha'] .bar {
+  --bar-base:
+    repeating-linear-gradient(
+      105deg,
+      rgba(6, 40, 48, 0.5) 0 5px,
+      transparent 5px 12px
+    ),
+    linear-gradient(90deg, #36cfc9 0%, #00e5ff 100%);
   border-radius: 0;
-  background: linear-gradient(90deg, var(--as-color-secondary, #36cfc9), var(--as-color-primary, #00e5ff));
   clip-path: polygon(0 0, 94% 0, 100% 50%, 94% 100%, 0 100%);
 }
 
-/* ---------- orbit / 星轨流光 ---------- */
+/* ---------- orbit / 星轨流光：圆轨徽标 + 星轨虚线 + 条末流星 ---------- */
 
 .ranking[data-skin='orbit'] .rankNo {
   border-radius: 50%;
   border-color: rgba(123, 97, 255, 0.6);
   color: var(--as-color-secondary, #7b61ff);
+  box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.12);
 }
 
 .ranking[data-skin='orbit'] .rankTop {
   border-color: var(--as-color-primary, #00e5ff);
   background: transparent;
   color: var(--as-color-primary, #00e5ff);
-  box-shadow: 0 0 5px rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
 }
 
 .ranking[data-skin='orbit'] .track {
-  background: rgba(123, 97, 255, 0.12);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(123, 97, 255, 0.3) 0 3px,
+    transparent 3px 9px
+  );
 }
 
 .ranking[data-skin='orbit'] .bar {
-  background: linear-gradient(90deg, var(--as-color-secondary, #7b61ff), var(--as-color-primary, #00e5ff));
+  --bar-base: linear-gradient(90deg, #7b61ff 0%, #9d7bff 55%, #00e5ff 100%);
 }
 
 /* 条末光点：沿轨道滑行的流星 */
@@ -193,7 +226,7 @@
   transform: translateY(-50%);
 }
 
-/* ---------- gold / 荣耀金榜 ---------- */
+/* ---------- gold / 荣耀金榜：金轨 + 金徽 + 金框数值 ---------- */
 
 .ranking[data-skin='gold'] .rankNo {
   border-radius: 50%;
@@ -217,8 +250,10 @@
 }
 
 .ranking[data-skin='gold'] .bar {
-  background: linear-gradient(90deg, #b8860b, #f7d774);
-  box-shadow: 0 0 4px rgba(212, 160, 23, 0.35);
+  --bar-base: linear-gradient(90deg, #a87408 0%, #d4a017 45%, #f7d774 100%);
+  box-shadow:
+    0 0 4px rgba(212, 160, 23, 0.35),
+    inset 0 -1px 1px rgba(74, 56, 0, 0.3);
 }
 
 .ranking[data-skin='gold'] .value {
@@ -230,7 +265,7 @@
   background: rgba(247, 215, 116, 0.07);
 }
 
-/* ---------- energy / 分格能量 ---------- */
+/* ---------- energy / 分格能量：# 序号 + 分格条 ---------- */
 
 /* ::before/::after 作为内容参与排列，需用 flex 而非 grid（否则伪元素各占一行竖排） */
 .ranking[data-skin='energy'] .rankNo,
@@ -266,15 +301,15 @@
 }
 
 .ranking[data-skin='energy'] .bar {
-  border-radius: 0;
-  background: repeating-linear-gradient(
+  --bar-base: repeating-linear-gradient(
     90deg,
     var(--as-color-primary, #00e5ff) 0 8px,
     rgba(0, 229, 255, 0.16) 8px 11px
   );
+  border-radius: 0;
 }
 
-/* ---------- holo / 全息扫描 ---------- */
+/* ---------- holo / 全息扫描：[N] 序号 + 斜纹扫描条 ---------- */
 
 .ranking[data-skin='holo'] .rankNo {
   border-color: transparent;
@@ -305,15 +340,15 @@
 }
 
 .ranking[data-skin='holo'] .bar {
-  border-radius: 0;
-  background: repeating-linear-gradient(
+  --bar-base: repeating-linear-gradient(
     135deg,
-    var(--as-color-secondary, #4da8ff) 0 6px,
-    var(--as-color-primary, #00e5ff) 6px 12px
+    #4da8ff 0 6px,
+    #00e5ff 6px 12px
   );
+  border-radius: 0;
 }
 
-/* ---------- ice / 冰晶棱光 ---------- */
+/* ---------- ice / 冰晶棱光：冰蓝三段渐变 ---------- */
 
 .ranking[data-skin='ice'] .rankNo {
   border-color: rgba(155, 232, 255, 0.55);
@@ -336,11 +371,13 @@
 }
 
 .ranking[data-skin='ice'] .bar {
-  background: linear-gradient(90deg, #9be8ff, #4da8ff);
-  box-shadow: 0 0 4px rgba(155, 232, 255, 0.3);
+  --bar-base: linear-gradient(90deg, #9be8ff 0%, #6fc9ff 55%, #4da8ff 100%);
+  box-shadow:
+    0 0 4px rgba(155, 232, 255, 0.3),
+    inset 0 -1px 1px rgba(10, 40, 60, 0.3);
 }
 
-/* ---------- aurora / 极光幻彩 ---------- */
+/* ---------- aurora / 极光幻彩：四段极光渐变 ---------- */
 
 .ranking[data-skin='aurora'] .rankTop {
   background: linear-gradient(135deg, #00ffa3, #00e5ff);
@@ -349,6 +386,12 @@
 }
 
 .ranking[data-skin='aurora'] .bar {
-  background: linear-gradient(90deg, #00ffa3, #00e5ff, #7b61ff, #ff3e9d);
+  --bar-base: linear-gradient(
+    90deg,
+    #00ffa3 0%,
+    #00e5ff 30%,
+    #7b61ff 62%,
+    #ff3e9d 100%
+  );
   box-shadow: 0 0 4px rgba(123, 97, 255, 0.35);
 }
