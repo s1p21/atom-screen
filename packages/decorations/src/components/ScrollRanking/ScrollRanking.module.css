@@ -21,21 +21,26 @@
 
 .rankNo {
   flex: none;
-  width: 22px;
-  height: 22px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
   display: grid;
   place-items: center;
+  white-space: nowrap;
   border-radius: 4px;
-  background: var(--as-color-border, #1e4e7a);
+  background: transparent;
+  border: 1px solid rgba(139, 167, 199, 0.45);
   color: var(--as-color-text-secondary, #8ba7c7);
   font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .rankTop {
   background: var(--as-color-primary, #00e5ff);
+  border-color: var(--as-color-primary, #00e5ff);
   color: var(--as-color-background, #06152f);
-  box-shadow: var(--as-effect-glow, none);
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.35);
 }
 
 .body {
@@ -66,20 +71,20 @@
 }
 
 .track {
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(139, 167, 199, 0.18);
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(139, 167, 199, 0.12);
   overflow: visible;
 }
 
 .bar {
   position: relative;
   height: 100%;
-  border-radius: 2px;
+  border-radius: 3px;
   background: linear-gradient(
     90deg,
-    var(--as-color-primary, #00e5ff),
-    var(--as-color-secondary, #36cfc9)
+    var(--as-color-secondary, #36cfc9),
+    var(--as-color-primary, #00e5ff)
   );
   transition: width 0.6s ease-out;
 }
@@ -99,24 +104,24 @@
 /* ---------- neon / 霓虹竞速 ---------- */
 
 .ranking[data-skin='neon'] .rankNo {
-  background: rgba(0, 229, 255, 0.06);
-  border: 1px solid var(--as-color-primary, #00e5ff);
+  border-color: rgba(0, 229, 255, 0.55);
   color: var(--as-color-primary, #00e5ff);
   font-family: var(--as-font-family-numeric, monospace);
 }
 
 .ranking[data-skin='neon'] .rankTop {
-  background: var(--as-color-primary, #00e5ff);
-  color: var(--as-color-background, #06152f);
+  background: rgba(0, 229, 255, 0.14);
+  color: var(--as-color-primary, #00e5ff);
+  box-shadow: 0 0 6px rgba(0, 229, 255, 0.35);
 }
 
 .ranking[data-skin='neon'] .track {
-  background: rgba(123, 97, 255, 0.15);
+  background: rgba(123, 97, 255, 0.14);
 }
 
 .ranking[data-skin='neon'] .bar {
   background: linear-gradient(90deg, var(--as-color-secondary, #7b61ff), var(--as-color-primary, #00e5ff));
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 4px rgba(0, 229, 255, 0.45);
 }
 
 /* ---------- mecha / 机甲战术 ---------- */
@@ -127,21 +132,21 @@
 
 .ranking[data-skin='mecha'] .rankNo {
   border-radius: 0;
-  border: 1px solid var(--as-color-secondary, #36cfc9);
-  background: transparent;
+  border-color: rgba(54, 207, 201, 0.55);
+  background: rgba(54, 207, 201, 0.07);
   color: var(--as-color-secondary, #36cfc9);
   clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%);
 }
 
 .ranking[data-skin='mecha'] .rankTop {
   border-color: var(--as-color-primary, #00e5ff);
+  background: rgba(0, 229, 255, 0.12);
   color: var(--as-color-primary, #00e5ff);
-  background: transparent;
   box-shadow: none;
 }
 
 .ranking[data-skin='mecha'] .track {
-  background: rgba(139, 167, 199, 0.12);
+  background: rgba(139, 167, 199, 0.1);
   border-radius: 0;
 }
 
@@ -155,16 +160,15 @@
 
 .ranking[data-skin='orbit'] .rankNo {
   border-radius: 50%;
-  border: 1.5px solid var(--as-color-secondary, #7b61ff);
-  background: transparent;
+  border-color: rgba(123, 97, 255, 0.6);
   color: var(--as-color-secondary, #7b61ff);
 }
 
 .ranking[data-skin='orbit'] .rankTop {
   border-color: var(--as-color-primary, #00e5ff);
-  color: var(--as-color-primary, #00e5ff);
   background: transparent;
-  box-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+  color: var(--as-color-primary, #00e5ff);
+  box-shadow: 0 0 5px rgba(0, 229, 255, 0.4);
 }
 
 .ranking[data-skin='orbit'] .track {
@@ -179,13 +183,13 @@
 .ranking[data-skin='orbit'] .bar::after {
   content: '';
   position: absolute;
-  right: -3px;
+  right: -2px;
   top: 50%;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 8px var(--as-color-primary, #00e5ff);
+  box-shadow: 0 0 5px var(--as-color-primary, #00e5ff);
   transform: translateY(-50%);
 }
 
@@ -193,14 +197,15 @@
 
 .ranking[data-skin='gold'] .rankNo {
   border-radius: 50%;
-  background: linear-gradient(135deg, #f7d774, #c9930a);
-  color: #4a3800;
-  box-shadow: 0 0 6px rgba(247, 215, 116, 0.6);
+  border-color: rgba(212, 160, 23, 0.65);
+  color: #f0c75e;
 }
 
 .ranking[data-skin='gold'] .rankTop {
-  background: linear-gradient(135deg, #ffe9a8, #d4a017);
+  background: linear-gradient(135deg, #f7d774, #d4a017);
+  border-color: #d4a017;
   color: #4a3800;
+  box-shadow: 0 0 5px rgba(212, 160, 23, 0.45);
 }
 
 .ranking[data-skin='gold'] .name {
@@ -208,38 +213,43 @@
 }
 
 .ranking[data-skin='gold'] .track {
-  background: rgba(212, 160, 23, 0.15);
+  background: rgba(212, 160, 23, 0.12);
 }
 
 .ranking[data-skin='gold'] .bar {
   background: linear-gradient(90deg, #b8860b, #f7d774);
-  box-shadow: 0 0 6px rgba(247, 215, 116, 0.4);
+  box-shadow: 0 0 4px rgba(212, 160, 23, 0.35);
 }
 
 .ranking[data-skin='gold'] .value {
   color: #f7d774;
-  border: 1px solid rgba(247, 215, 116, 0.6);
+  border: 1px solid rgba(247, 215, 116, 0.55);
   border-radius: 3px;
   padding: 1px 8px;
   font-size: 12px;
-  background: rgba(247, 215, 116, 0.08);
+  background: rgba(247, 215, 116, 0.07);
 }
 
 /* ---------- energy / 分格能量 ---------- */
 
+/* ::before/::after 作为内容参与排列，需用 flex 而非 grid（否则伪元素各占一行竖排） */
+.ranking[data-skin='energy'] .rankNo,
+.ranking[data-skin='holo'] .rankNo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
 .ranking[data-skin='energy'] .rankNo {
-  background: transparent;
+  border-color: transparent;
   color: var(--as-color-primary, #00e5ff);
-  width: auto;
-  min-width: 22px;
-  padding: 0 6px;
-  white-space: nowrap;
 }
 
 .ranking[data-skin='energy'] .rankNo::before {
   content: '#';
   margin-right: 1px;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .ranking[data-skin='energy'] .rankTop {
@@ -252,7 +262,7 @@
 
 .ranking[data-skin='energy'] .track {
   border-radius: 0;
-  background: rgba(139, 167, 199, 0.14);
+  background: rgba(139, 167, 199, 0.12);
 }
 
 .ranking[data-skin='energy'] .bar {
@@ -260,28 +270,27 @@
   background: repeating-linear-gradient(
     90deg,
     var(--as-color-primary, #00e5ff) 0 8px,
-    rgba(0, 229, 255, 0.18) 8px 11px
+    rgba(0, 229, 255, 0.16) 8px 11px
   );
 }
 
 /* ---------- holo / 全息扫描 ---------- */
 
 .ranking[data-skin='holo'] .rankNo {
-  background: transparent;
+  border-color: transparent;
   color: var(--as-color-secondary, #4da8ff);
   font-family: var(--as-font-family-numeric, monospace);
 }
 
 .ranking[data-skin='holo'] .rankNo::before {
-  content: '[';
-  margin-right: 2px;
-  opacity: 0.6;
+  content: '[ ';
+  opacity: 0.55;
 }
 
 .ranking[data-skin='holo'] .rankNo::after {
-  content: ']';
+  content: ' ]';
   margin-left: 2px;
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
 .ranking[data-skin='holo'] .rankTop {
@@ -307,34 +316,39 @@
 /* ---------- ice / 冰晶棱光 ---------- */
 
 .ranking[data-skin='ice'] .rankNo {
-  border: 1px solid rgba(155, 232, 255, 0.7);
-  background: rgba(155, 232, 255, 0.1);
+  border-color: rgba(155, 232, 255, 0.55);
   color: #9be8ff;
 }
 
 .ranking[data-skin='ice'] .rankTop {
-  background: rgba(155, 232, 255, 0.25);
+  background: rgba(155, 232, 255, 0.16);
   color: #eafaff;
-  border: 1px solid #9be8ff;
-}
-
-.ranking[data-skin='ice'] .bar {
-  background: linear-gradient(90deg, #9be8ff, #4da8ff);
-  box-shadow: 0 0 8px rgba(155, 232, 255, 0.45);
+  border-color: rgba(155, 232, 255, 0.8);
+  box-shadow: none;
 }
 
 .ranking[data-skin='ice'] .value {
   color: #9be8ff;
 }
 
-/* ---------- aurora / 极光幻彩 ---------- */
-
-.ranking[data-skin='aurora'] .bar {
-  background: linear-gradient(90deg, #00ffa3, #00e5ff, #7b61ff, #ff3e9d);
-  box-shadow: 0 0 8px rgba(123, 97, 255, 0.45);
+.ranking[data-skin='ice'] .track {
+  background: rgba(155, 232, 255, 0.1);
 }
+
+.ranking[data-skin='ice'] .bar {
+  background: linear-gradient(90deg, #9be8ff, #4da8ff);
+  box-shadow: 0 0 4px rgba(155, 232, 255, 0.3);
+}
+
+/* ---------- aurora / 极光幻彩 ---------- */
 
 .ranking[data-skin='aurora'] .rankTop {
   background: linear-gradient(135deg, #00ffa3, #00e5ff);
+  border-color: transparent;
   color: #06152f;
+}
+
+.ranking[data-skin='aurora'] .bar {
+  background: linear-gradient(90deg, #00ffa3, #00e5ff, #7b61ff, #ff3e9d);
+  box-shadow: 0 0 4px rgba(123, 97, 255, 0.35);
 }
