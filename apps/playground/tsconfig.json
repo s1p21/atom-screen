@@ -1,0 +1,12 @@
+{
+  "extends": "../../internal/tsconfig/react-app.json",
+  "compilerOptions": {
+    "paths": {
+      "@atom-screen/core": ["../../packages/core/src/index.ts"],
+      "@atom-screen/charts": ["../../packages/charts/src/index.ts"],
+      "@atom-screen/decorations": ["../../packages/decorations/src/index.ts"],
+      "@atom-screen/themes": ["../../packages/themes/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
