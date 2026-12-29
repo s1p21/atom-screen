@@ -10,6 +10,8 @@
   },
   "scripts": {
     "dev": "pnpm --filter @atom-screen/playground dev",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "lint": "eslint .",
@@ -22,8 +24,15 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/react": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
+    "storybook": "^11.1.2",
     "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@atom-screen/themes": "workspace:*"
   }
 }

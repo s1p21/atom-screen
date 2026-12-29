@@ -6,6 +6,7 @@ export default [
       '**/dist/**',
       '**/coverage/**',
       '**/node_modules/**',
+      '**/storybook-static/**',
       '**/*.md',
       'pnpm-lock.yaml',
       '.changeset/**',

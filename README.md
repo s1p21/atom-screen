@@ -36,11 +36,12 @@ pnpm add @atom-screen/core @atom-screen/charts @atom-screen/decorations @atom-sc
 
 # 本地开发
 pnpm install
-pnpm dev        # 启动 playground 演示
-pnpm build      # 构建所有包
-pnpm test       # 运行单元测试
-pnpm lint       # ESLint
-pnpm typecheck  # TypeScript 类型检查
+pnpm dev             # 启动 playground 演示（四视图：驾驶舱/组件画廊/滚动表格/数据图表）
+pnpm storybook       # 启动 Storybook 组件文档站
+pnpm build           # 构建所有包
+pnpm test            # 运行单元测试
+pnpm lint            # ESLint
+pnpm typecheck       # TypeScript 类型检查
 ```
 
 ## 使用示例

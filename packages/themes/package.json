@@ -27,5 +27,19 @@
   "devDependencies": {
     "typescript": "~5.9.3",
     "vite": "^8.4.6"
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s1p21/atom-screen.git",
+    "directory": "packages/themes"
+  },
+  "keywords": [
+    "big-screen",
+    "data-visualization",
+    "dashboard",
+    "react",
+    "echarts",
+    "atom-screen"
+  ]
 }
