@@ -1,0 +1,41 @@
+# AtomScreen 服务器 Nginx 参考配置
+# 用法：按实际域名/端口修改后放到服务器 /etc/nginx/conf.d/atom-screen.conf，
+# 然后 nginx -t && systemctl reload nginx
+
+server {
+    listen 80;
+    server_name _; # 换成你的域名，例如 docs.example.com；用 IP 访问可保留 _
+
+    # gzip 静态资源
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1k;
+
+    # ---------- Storybook 文档站 /docs/ ----------
+    location /docs/ {
+        alias /var/www/atom-screen/docs/;
+        index index.html;
+        try_files $uri $uri/ /docs/index.html;
+
+        # 带哈希的静态资源可长缓存
+        location ~* ^/docs/.+\.(js|css|svg|woff2)$ {
+            add_header Cache-Control "public, max-age=31536000, immutable";
+        }
+    }
+
+    # ---------- Playground 演示站 /demo/ ----------
+    location /demo/ {
+        alias /var/www/atom-screen/demo/;
+        index index.html;
+        try_files $uri $uri/ /demo/index.html;
+
+        location ~* ^/demo/.+\.(js|css|svg|woff2)$ {
+            add_header Cache-Control "public, max-age=31536000, immutable";
+        }
+    }
+
+    # 根路径跳转到文档站（按需保留）
+    location = / {
+        return 302 /docs/;
+    }
+}

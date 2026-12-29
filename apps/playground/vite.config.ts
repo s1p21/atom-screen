@@ -1,10 +1,14 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// 部署子路径（CI 传 VITE_BASE=/demo/）；本地 dev/build 默认根路径
+const base = process.env.VITE_BASE || '/';
+
 // 开发/构建直连各包源码，无需先构建 workspace 包
 const pkgSrc = (name: string) => new URL(`../../packages/${name}/src`, import.meta.url).pathname;
 
 export default defineConfig({
+  base,
   plugins: [react()],
   resolve: {
     alias: [

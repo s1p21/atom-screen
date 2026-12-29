@@ -1,0 +1,84 @@
+name: Deploy
+
+# push 到 main 自动部署到阿里云服务器（静态产物走 rsync over SSH）。
+# 未配置部署 Secrets 时自动跳过，不影响 CI 状态。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & Deploy → Aliyun
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ---------- Guard：未配置 Secrets 时跳过部署 ----------
+      - name: Check deploy secrets
+        id: guard
+        run: |
+          if [ -z "${{ secrets.SSH_HOST }}" ] || [ -z "${{ secrets.SSH_PRIVATE_KEY }}" ] || [ -z "${{ secrets.SSH_USER }}" ]; then
+            echo "::notice::未配置 SSH_HOST / SSH_USER / SSH_PRIVATE_KEY Secrets，跳过部署。配置方法见 deploy/README.md"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ---------- 构建 ----------
+      - name: Build packages
+        if: steps.guard.outputs.skip != 'true'
+        run: pnpm build
+
+      - name: Build Storybook（docs 站）
+        if: steps.guard.outputs.skip != 'true'
+        run: pnpm storybook:build
+
+      - name: Build Playground（demo 站，/demo/ 子路径）
+        if: steps.guard.outputs.skip != 'true'
+        run: pnpm --filter @atom-screen/playground build
+        env:
+          VITE_BASE: /demo/
+
+      # ---------- 部署 ----------
+      - name: Setup SSH key
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${{ secrets.SSH_PORT || 22 }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy docs（Storybook → ${{ secrets.DEPLOY_PATH }}/docs）
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          rsync -az --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT || 22 }} -i ~/.ssh/deploy_key" \
+            storybook-static/ \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH || '/var/www/atom-screen' }}/docs/"
+
+      - name: Deploy demo（Playground → ${{ secrets.DEPLOY_PATH }}/demo）
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          rsync -az --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT || 22 }} -i ~/.ssh/deploy_key" \
+            apps/playground/dist/ \
+            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH || '/var/www/atom-screen' }}/demo/"

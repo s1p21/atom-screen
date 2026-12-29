@@ -21,6 +21,11 @@ logs/
 .env.*
 !.env.example
 
+# deploy keys（绝不入库）
+deploy/deploy_key
+deploy/*.key
+deploy/*.pub
+
 # editor
 .idea/
 .vscode/
