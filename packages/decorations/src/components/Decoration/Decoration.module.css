@@ -1,0 +1,129 @@
+.decoration {
+  --dec-accent: var(--as-decoration-color, var(--as-color-primary, #00e5ff));
+  position: relative;
+  display: inline-block;
+  pointer-events: none;
+}
+
+/* ---------- line：双段线 + 中心光点 ---------- */
+
+.line {
+  width: 100%;
+  height: 12px;
+}
+
+.line::before,
+.line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+/* 左段：渐变收窄 */
+.line::before {
+  left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, var(--dec-accent), transparent);
+}
+
+/* 右段：渐变展开 */
+.line::after {
+  right: 0;
+  width: 38%;
+  background: linear-gradient(270deg, var(--dec-accent), transparent);
+}
+
+.lineDot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--dec-accent);
+  box-shadow: 0 0 8px var(--dec-accent);
+}
+
+.animated.line .lineDot {
+  animation: decorationPulse var(--as-decoration-duration, 3s) ease-in-out infinite;
+}
+
+/* ---------- capsule：胶囊流动条 ---------- */
+
+.capsule {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(139, 167, 199, 0.18);
+  overflow: hidden;
+}
+
+.capsule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, var(--dec-accent));
+}
+
+.animated.capsule::before {
+  animation: decorationFlow var(--as-decoration-duration, 3s) linear infinite;
+}
+
+/* ---------- plus：中心十字 ---------- */
+
+.plus {
+  width: 16px;
+  height: 16px;
+}
+
+.plusArm {
+  position: absolute;
+  background: var(--dec-accent);
+  box-shadow: 0 0 6px var(--dec-accent);
+}
+
+.plusArmH {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.plusArmV {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.animated.plus {
+  animation: decorationPulse var(--as-decoration-duration, 3s) ease-in-out infinite;
+}
+
+@keyframes decorationPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    box-shadow: none;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes decorationFlow {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}

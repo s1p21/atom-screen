@@ -1,0 +1,59 @@
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: var(--as-font-size-base, 14px);
+  font-weight: 500;
+  color: var(--as-color-text, #ffffff);
+}
+
+.accent {
+  width: 4px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--as-color-primary, #00e5ff);
+  box-shadow: var(--as-effect-glow, none);
+}
+
+.text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.badge,
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--as-color-text-secondary, #8ba7c7);
+  letter-spacing: 1px;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--as-color-success, #52c41a);
+  animation: panelTitlePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes panelTitlePulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 4px var(--as-color-success, #52c41a);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}

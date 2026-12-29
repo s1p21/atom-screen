@@ -1,0 +1,22 @@
+.flop {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--as-color-primary, #00e5ff);
+  font-family: var(--as-font-family-numeric, var(--as-font-family, 'PingFang SC', sans-serif));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.value {
+  font-size: 1em;
+  font-weight: 600;
+  text-shadow: var(--as-effect-glow, none);
+}
+
+.prefix,
+.suffix {
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--as-color-text-secondary, #8ba7c7);
+}

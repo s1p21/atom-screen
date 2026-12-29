@@ -1,0 +1,36 @@
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  color: var(--as-color-text-secondary, #8ba7c7);
+  font-size: var(--as-font-size-base, 14px);
+}
+
+.rows {
+  will-change: transform;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--as-color-primary, #00e5ff);
+  box-shadow: var(--as-effect-glow, none);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--as-color-text-secondary, #8ba7c7);
+}

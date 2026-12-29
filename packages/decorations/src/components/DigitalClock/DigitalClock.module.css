@@ -1,0 +1,7 @@
+.clock {
+  font-family: var(--as-font-family-numeric, var(--as-font-family, 'PingFang SC', sans-serif));
+  font-size: var(--as-font-size-lg, 20px);
+  color: var(--as-color-text, #ffffff);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}

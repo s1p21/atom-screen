@@ -1,0 +1,111 @@
+.borderBox {
+  --bb-accent: var(--as-borderbox-color, var(--as-color-primary, #00e5ff));
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 40px;
+  padding: var(--as-spacing-md, 12px);
+  box-sizing: border-box;
+  background: var(--as-borderbox-background, var(--as-color-panel, rgba(11, 35, 69, 0.6)));
+  border: 1px solid var(--as-color-border, rgba(30, 78, 122, 0.6));
+  color: var(--as-color-text, #ffffff);
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- corner：四角描边 + 扫光 ---------- */
+
+.corners {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--bb-accent);
+  stroke-width: 2;
+  z-index: 2;
+}
+
+.scanLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 2px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--bb-accent), transparent);
+  animation: borderBoxScan var(--as-borderbox-duration, 3s) linear infinite;
+}
+
+@keyframes borderBoxScan {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(440%);
+  }
+}
+
+/* ---------- frame：完整描边 + 呼吸发光 ---------- */
+
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--bb-accent);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.animated.frame::before {
+  animation: borderBoxGlow var(--as-borderbox-duration, 3s) ease-in-out infinite;
+}
+
+@keyframes borderBoxGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 transparent;
+    opacity: 0.6;
+  }
+  50% {
+    box-shadow: 0 0 14px var(--bb-accent);
+    opacity: 1;
+  }
+}
+
+/* ---------- line：底部强调线 + 流光 ---------- */
+
+.line {
+  border-bottom: 2px solid var(--bb-accent);
+}
+
+.line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--bb-accent), transparent 70%);
+}
+
+.animated.line::after {
+  background-size: 200% 100%;
+  animation: borderBoxFlow var(--as-borderbox-duration, 3s) linear infinite;
+}
+
+@keyframes borderBoxFlow {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

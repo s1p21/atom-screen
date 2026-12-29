@@ -1,0 +1,54 @@
+.board {
+  width: 100%;
+  color: var(--as-color-text, #ffffff);
+  font-size: var(--as-font-size-base, 14px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 229, 255, 0.08);
+  background: color-mix(in srgb, var(--as-color-primary, #00e5ff) 8%, transparent);
+  font-weight: 600;
+  color: var(--as-color-primary, #00e5ff);
+}
+
+.headerCell {
+  flex: 1;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.rows {
+  will-change: transform;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.rowOdd {
+  background: rgba(139, 167, 199, 0.08);
+}
+
+.cell {
+  flex: 1;
+  padding: 0 12px;
+  color: var(--as-color-text-secondary, #8ba7c7);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--as-color-text-secondary, #8ba7c7);
+}

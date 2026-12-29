@@ -1,0 +1,9 @@
+{
+  "extends": "../../internal/tsconfig/react-library.json",
+  "compilerOptions": {
+    "paths": {
+      "@atom-screen/core": ["../core/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}

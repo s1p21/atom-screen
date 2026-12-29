@@ -1,0 +1,49 @@
+.header {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 装饰线置于标题后方，贯穿标题两侧 */
+.line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  z-index: 0;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  padding: 0 48px;
+  margin: 0;
+  font-size: var(--as-font-size-xl, 28px);
+  font-weight: 600;
+  letter-spacing: 10px;
+  color: var(--as-color-primary, #00e5ff);
+  text-shadow: var(--as-effect-glow, none);
+}
+
+.side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--as-color-text-secondary, #8ba7c7);
+  font-size: var(--as-font-size-base, 14px);
+  letter-spacing: 2px;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
